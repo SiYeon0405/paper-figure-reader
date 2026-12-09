@@ -24,13 +24,43 @@ python -m pip install -r requirements.txt
 
 ## 실행
 
-```bash
-python paper_reader.py
+### 공통 준비
+
+- Windows에서 LM Studio의 **Developer** 탭을 열고 **Local Server**가 `127.0.0.1:1234`에서 **Running**인지 확인하세요. 서버가 중지되어 있으면 포트를 `1234`로 설정하고 시작하세요.
+- 같은 탭에서 사용할 모델이 로드되어 상태가 **READY**인지 확인하세요. 모델의 **API Model Identifier**가 `qwen3-vl-4b-instruct`와 다르면 아래 명령의 `PAPER_MODEL` 값을 화면에 표시된 ID로 바꾸세요. 로컬 서버 인증을 켰다면 앱을 실행하는 Windows 환경에 `LM_STUDIO_API_TOKEN`도 설정하세요.
+
+### Windows PowerShell에서 실행
+
+PowerShell에서 `paper_reader.py`가 있는 저장소 폴더로 이동한 뒤 실행하세요.
+
+```powershell
+$env:PAPER_MODEL = "qwen3-vl-4b-instruct"
+python -u .\paper_reader.py
 ```
 
-브라우저에서 [http://127.0.0.1:8000](http://127.0.0.1:8000)을 열고 PDF를 선택하세요. 그림이나 표의 영역을 드래그한 뒤 **선택 영역 분석**을 누릅니다.
+### Ubuntu(WSL) 터미널에서 Windows Python으로 실행
 
-LM Studio가 비임베딩 모델을 하나만 반환하면 앱에서 해당 모델을 자동 선택합니다. 모델이 여러 개라면 앱을 실행할 터미널에서 `PAPER_MODEL`에 LM Studio의 정확한 모델 ID를 설정하세요. 로컬 서버에서 인증을 활성화한 경우 같은 터미널에서 `LM_STUDIO_API_TOKEN`을 설정하세요.
+WSL에서 먼저 `paper_reader.py`가 있는 저장소 폴더로 이동하세요. 아래 경로는 개인 환경 예시이므로 자신의 저장소 경로로 바꿔 실행하세요.
+
+```bash
+cd '/mnt/c/Users/User/Documents/school/컴퓨터비전/paper-figure-reader'
+```
+
+`paper_reader.py`가 있는 저장소 폴더에서 아래 명령을 실행하면 Windows PowerShell을 통해 Windows Python으로 앱을 시작합니다.
+
+```bash
+powershell.exe -NoProfile -Command '$env:PAPER_MODEL="qwen3-vl-4b-instruct"; python -u .\paper_reader.py'
+```
+
+### 브라우저에서 열기
+
+앱 실행 터미널에 `Uvicorn running`이 표시되면 Windows 브라우저에서 [http://127.0.0.1:8000](http://127.0.0.1:8000)을 여세요. 앱을 사용하는 동안 실행 터미널을 켜 두세요. PDF를 선택하고 그림이나 표의 영역을 드래그한 뒤 **선택 영역 분석**을 누릅니다.
+
+### 문제 해결
+
+- `python: command not found` — WSL에서 `python`을 직접 실행했지만 해당 명령을 찾지 못한 경우입니다. WSL 터미널이라면 위의 `powershell.exe` 명령을 실행했는지 확인하세요.
+- `igure-reader$: command not found` — 터미널 프롬프트의 일부까지 붙여 넣으면 Bash가 이를 명령으로 해석합니다. 입력 줄에 코드 블록의 명령만 들어갔는지 확인하세요.
+- `ERR_CONNECTION_REFUSED` — 브라우저가 앱 서버에 연결하지 못한 경우입니다. 실행 터미널에 `Uvicorn running`이 표시되고 터미널이 열려 있는지, Windows 브라우저 주소가 `http://127.0.0.1:8000`인지 확인하세요.
 
 ## Figure 5 시연
 
